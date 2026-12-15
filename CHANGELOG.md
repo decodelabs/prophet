@@ -5,10 +5,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Unreleased
+--
+
+---
+
+### [v0.6.3](https://github.com/decodelabs/prophet/commits/v0.6.3) - 15th December 2026
+
 - Updated common model catalog with GPT-6 models (`gpt-6.3-astra`, `gpt-6.2-sol`, `gpt-6.1-terra`, `gpt-6-luna`) and removed `gpt-4o`
 - Changed OpenRouter fallback model from `openai/gpt-4.1-mini` to `openai/gpt-6-luna`
 - Targeted PHP 8.5 in static analysis
 - Updated Effigy config
+
+[Full list of changes](https://github.com/decodelabs/prophet/compare/v0.6.2...v0.6.3)
 
 ---
 
