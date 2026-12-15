@@ -24,9 +24,9 @@ class ModelCatalogTest extends TestCase
                     'gpt-5.4-mini' => 'GPT 5.4 mini'
                 ],
                 'OpenRouter' => [
-                    'anthropic/claude-opus-4.7' => 'Claude Opus 4.7',
-                    'anthropic/claude-sonnet-4.6' => 'Claude Sonnet 4.6',
-                    'anthropic/claude-haiku-4.5' => 'Claude Haiku 4.5',
+                    'anthropic/claude-opus-5.5' => 'Claude Opus 5.5',
+                    'anthropic/claude-sonnet-5.5' => 'Claude Sonnet 5.5',
+                    'anthropic/claude-haiku-5.5' => 'Claude Haiku 5.5',
                     'moonshotai/kimi-k2.6' => 'Kimi K2.6'
                 ]
             ],
@@ -80,7 +80,7 @@ class ModelCatalogTest extends TestCase
     public function testCatalogCanResolveEntryFromEncodedValue(): void
     {
         $catalog = ModelCatalog::loadCommon();
-        $entry = $catalog->findByValue('OpenRouter:anthropic/claude-sonnet-4.6');
+        $entry = $catalog->findByValue('OpenRouter:anthropic/claude-sonnet-5.5');
 
         self::assertNotNull($entry);
 
@@ -89,8 +89,8 @@ class ModelCatalogTest extends TestCase
         }
 
         self::assertSame('OpenRouter', $entry->platformName);
-        self::assertSame('anthropic/claude-sonnet-4.6', $entry->model);
-        self::assertSame('Claude Sonnet 4.6', $entry->label);
+        self::assertSame('anthropic/claude-sonnet-5.5', $entry->model);
+        self::assertSame('Claude Sonnet 5.5', $entry->label);
         self::assertSame(null, $catalog->findByValue('nope'));
     }
 
@@ -116,7 +116,7 @@ class ModelCatalogTest extends TestCase
             ->add('OpenAi', 'gpt-4o', 'GPT 4o', 10)
             ->add('OpenAi', 'gpt-5.5', 'GPT 5.5', 100)
             ->setPlatformLabel('OpenRouter', 'OpenRouter')
-            ->add('OpenRouter', 'anthropic/claude-sonnet-4.6', 'Claude Sonnet 4.6');
+            ->add('OpenRouter', 'anthropic/claude-sonnet-5.5', 'Claude Sonnet 5.5');
 
         self::assertFalse($catalog->isEmpty());
         self::assertCount(3, $catalog->getEntries());
@@ -127,7 +127,7 @@ class ModelCatalogTest extends TestCase
                     'gpt-4o' => 'GPT 4o'
                 ],
                 'OpenRouter' => [
-                    'anthropic/claude-sonnet-4.6' => 'Claude Sonnet 4.6'
+                    'anthropic/claude-sonnet-5.5' => 'Claude Sonnet 5.5'
                 ]
             ],
             $catalog->toGroupedOptions()

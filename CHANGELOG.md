@@ -5,7 +5,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Unreleased
---
+- Updated Claude models in common model catalog to 5.5 (`claude-opus-5.5`, `claude-sonnet-5.5`, `claude-haiku-5.5`)
 
 ---
 

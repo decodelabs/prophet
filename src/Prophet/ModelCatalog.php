@@ -52,9 +52,9 @@ final class ModelCatalog implements JsonSerializable, Service
             ->add('OpenAi', 'gpt-6-luna', 'GPT 6 Luna', 70)
             ->add('OpenAi', 'gpt-5.4', 'GPT 5.4', 60)
             ->add('OpenAi', 'gpt-5.4-mini', 'GPT 5.4 mini', 50)
-            ->add('OpenRouter', 'anthropic/claude-opus-4.7', 'Claude Opus 4.7', 100)
-            ->add('OpenRouter', 'anthropic/claude-sonnet-4.6', 'Claude Sonnet 4.6', 90)
-            ->add('OpenRouter', 'anthropic/claude-haiku-4.5', 'Claude Haiku 4.5', 70)
+            ->add('OpenRouter', 'anthropic/claude-opus-5.5', 'Claude Opus 5.5', 100)
+            ->add('OpenRouter', 'anthropic/claude-sonnet-5.5', 'Claude Sonnet 5.5', 90)
+            ->add('OpenRouter', 'anthropic/claude-haiku-5.5', 'Claude Haiku 5.5', 70)
             ->add('OpenRouter', 'moonshotai/kimi-k2.6', 'Kimi K2.6', 40);
     }
 
