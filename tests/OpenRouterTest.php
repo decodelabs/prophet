@@ -27,7 +27,7 @@ class OpenRouterTest extends TestCase
     {
         $platform = new TestOpenRouter('test-key');
 
-        self::assertSame('openai/gpt-4.1-mini', $platform->getDefaultModel(Medium::Text));
+        self::assertSame('openai/gpt-6-luna', $platform->getDefaultModel(Medium::Text));
     }
 
     public function testRespondBuildsPayloadFromInstructionsAndInput(): void

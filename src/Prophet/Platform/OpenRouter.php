@@ -21,7 +21,7 @@ use DecodeLabs\Prophet\Usage;
 
 class OpenRouter implements Platform
 {
-    public const string FallbackModel = 'openai/gpt-4.1-mini';
+    public const string FallbackModel = 'openai/gpt-6-luna';
 
     protected Config $config;
 

@@ -16,15 +16,18 @@ class ModelCatalogTest extends TestCase
         self::assertSame(
             [
                 'OpenAI' => [
+                    'gpt-6.3-astra' => 'GPT 6.3 Astra',
+                    'gpt-6.2-sol' => 'GPT 6.2 Sol',
+                    'gpt-6.1-terra' => 'GPT 6.1 Terra',
+                    'gpt-6-luna' => 'GPT 6 Luna',
                     'gpt-5.4' => 'GPT 5.4',
-                    'gpt-5.4-mini' => 'GPT 5.4 mini',
-                    'gpt-4o' => 'GPT 4o'
+                    'gpt-5.4-mini' => 'GPT 5.4 mini'
                 ],
                 'OpenRouter' => [
                     'anthropic/claude-opus-4.7' => 'Claude Opus 4.7',
                     'anthropic/claude-sonnet-4.6' => 'Claude Sonnet 4.6',
-                    'moonshotai/kimi-k2.6' => 'Kimi K2.6',
-                    'anthropic/claude-haiku-4.5' => 'Claude Haiku 4.5'
+                    'anthropic/claude-haiku-4.5' => 'Claude Haiku 4.5',
+                    'moonshotai/kimi-k2.6' => 'Kimi K2.6'
                 ]
             ],
             $catalog->toGroupedOptions()
@@ -43,9 +46,12 @@ class ModelCatalogTest extends TestCase
         self::assertSame(
             [
                 'OpenAI' => [
-                    'gpt-5.4-mini' => 'GPT 5.4 mini',
+                    'gpt-6.3-astra' => 'GPT 6.3 Astra',
+                    'gpt-6.2-sol' => 'GPT 6.2 Sol',
+                    'gpt-6.1-terra' => 'GPT 6.1 Terra',
+                    'gpt-6-luna' => 'GPT 6 Luna',
                     'gpt-5.4' => 'GPT 5.4',
-                    'gpt-4o' => 'GPT 4o'
+                    'gpt-5.4-mini' => 'GPT 5.4 mini'
                 ]
             ],
             $catalog->toGroupedOptions()
@@ -59,9 +65,12 @@ class ModelCatalogTest extends TestCase
         self::assertSame(
             [
                 'OpenAI' => [
+                    'OpenAi:gpt-6.3-astra' => 'GPT 6.3 Astra',
+                    'OpenAi:gpt-6.2-sol' => 'GPT 6.2 Sol',
+                    'OpenAi:gpt-6.1-terra' => 'GPT 6.1 Terra',
+                    'OpenAi:gpt-6-luna' => 'GPT 6 Luna',
                     'OpenAi:gpt-5.4' => 'GPT 5.4',
-                    'OpenAi:gpt-5.4-mini' => 'GPT 5.4 mini',
-                    'OpenAi:gpt-4o' => 'GPT 4o'
+                    'OpenAi:gpt-5.4-mini' => 'GPT 5.4 mini'
                 ]
             ],
             $catalog->toGroupedValueOptions()
@@ -90,8 +99,8 @@ class ModelCatalogTest extends TestCase
         $catalog = ModelCatalog::loadCommon()->filterByPlatforms(['OpenAi']);
 
         self::assertSame(
-            'OpenAi:gpt-4o',
-            $catalog->createValueForModel('gpt-4o')
+            'OpenAi:gpt-6-luna',
+            $catalog->createValueForModel('gpt-6-luna')
         );
 
         self::assertSame(
